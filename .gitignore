@@ -1,0 +1,18 @@
+# Local imports and private configuration: never commit.
+.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.token
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+# Local mode settings
+/config.json
