@@ -1,0 +1,7 @@
+{
+  "base_id": "YOUR_AIRTABLE_BASE_ID",
+  "recipe_table": "Recipes",
+  "step_table": "Steps",
+  "recipe_fields": {"title":"Title","date":"Date","materials":"Ingredients","method":"Method","note":"Notes","photos":"Photos"},
+  "step_fields": {"recipe":"Recipe","n":"Number","text":"Instruction","photos":"Photos"}
+}
