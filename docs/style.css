@@ -1,0 +1,108 @@
+:root{--paper:#faf6ee;--card:#fffdf7;--ink:#302820;--muted:#61574e;--accent:#8a422c;--line:#e5dacb;--radius:20px;--gap:clamp(1rem,3vw,2rem);--measure:68rem}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.35}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.25rem 0 .65rem}h2{margin:0 0 .8rem;font-size:1.45rem}.wrap{width:min(var(--measure),calc(100% - 2 * var(--gap)));margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--line);gap:.5rem}.brand{font-weight:750;color:var(--ink);text-decoration:none}.brand span,.eyebrow{color:var(--accent)}.sub,.muted,footer{color:var(--muted);font-size:.84rem}main{min-height:65vh;padding:var(--gap) 0}.intro,.lead{margin-bottom:var(--gap)}.eyebrow{font-size:.76rem;letter-spacing:.16em;font-weight:750;margin:0}.intro label{display:block}.search{display:block;width:100%;font:inherit;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin-top:.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--gap)}.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.tile{display:block;text-decoration:none;color:inherit;max-width:34rem}.tile:hover{border-color:var(--accent)}.thumb{aspect-ratio:4/3;background:#ede2cf;display:grid;place-items:center;color:var(--accent);font-size:2rem}.thumb img,.cover img{width:100%;height:100%;object-fit:cover;display:block}
+/* Keep tile thumbnails at 4:3 regardless of the image's intrinsic dimensions. */
+.thumb{position:relative;overflow:hidden}.thumb img{position:absolute;inset:0;object-position:center}
+.tile-body,.panel{padding:clamp(1rem,3vw,1.6rem)}.tile h2{font:700 1.04rem/1.5 -apple-system,BlinkMacSystemFont,sans-serif;margin:0 0 .25rem}.back{color:var(--accent);display:inline-block;margin-bottom:1.15rem}/* Full-width detail photo; fill the frame without distorting the image. */
+.cover{position:relative;width:100%;aspect-ratio:16/9;max-height:min(48vh,27rem);max-height:min(48svh,27rem);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:var(--gap)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:620px){.cover{max-height:min(42vh,22rem);max-height:min(42svh,22rem)}}
+.details{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start;gap:var(--gap)}.note{margin-top:var(--gap)}.lines{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.steps{list-style:none;margin:0;padding:0}.steps li{border-top:1px solid var(--line);padding:.9rem 0}.badge{display:block;color:var(--accent);font-weight:750;font-size:.76rem;letter-spacing:.1em;margin-bottom:.25rem}.step-img{display:block;width:100%;border-radius:12px;margin-top:.6rem}.count{margin:.4rem 0 .9rem}footer{border-top:1px solid var(--line);padding:1rem 0 2rem}footer span{margin-left:.6rem}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:880px){.details{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.tile-body{padding:.75rem}.tile h2{font-size:.93rem}.sub{font-size:.72rem}}
+
+/* Keep one photo-height on detail pages, with native swipe snapping. */
+.photo-rail{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.photo-rail::-webkit-scrollbar{display:none}
+.photo-rail:focus-visible{outline-offset:-4px;z-index:1}
+.photo-slide{position:relative;flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start;display:grid;place-items:center}
+
+.photo-dots{position:absolute;z-index:2;bottom:.25rem;right:.45rem;display:flex;max-width:calc(100% - 1rem);overflow-x:auto;scrollbar-width:none}
+.photo-dot{flex:none;display:grid;place-items:center;width:30px;height:32px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.photo-dot::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid rgba(30,20,15,.7);background:rgba(255,255,255,.58);box-shadow:0 1px 3px rgba(0,0,0,.65)}
+.photo-dot[aria-current="true"]::before{width:10px;height:10px;background:#fff}
+.photo-dot:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+.photo-open{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer}
+.photo-open:focus-visible{z-index:1;outline:2px solid #fff;outline-offset:-5px}
+.photo-viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:min(5vw,2rem);box-sizing:border-box;background:transparent;color:#fff}
+.photo-viewer[open]{display:grid;place-items:center}
+.photo-viewer::backdrop{background:rgba(20,16,14,.93)}
+.photo-full{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 5rem);max-height:calc(100dvh - 5rem);object-fit:contain}
+.photo-close{position:absolute;z-index:1;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));width:44px;height:44px;border:1px solid #eee;border-radius:50%;background:#302820;color:#fff;font:1.7rem/1 system-ui;cursor:pointer}
+.photo-close:focus-visible{outline-color:#fff}
+
+.brand{display:inline-flex;align-items:center;gap:.45rem}.brand-icon{display:block;flex:none;width:1.75rem;height:1.75rem}
+
+.search-field{position:relative;margin-top:.5rem}
+.search-field .search{margin:0;padding-right:3.25rem}
+.search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.search-clear{position:absolute;top:50%;right:.15rem;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:1.35rem/1 system-ui;cursor:pointer}
+.search-clear[hidden]{display:none}
+.search-clear:hover{color:var(--accent)}
+.search-clear:focus-visible{outline-offset:-5px}
+
+.search-history{margin-top:.65rem;color:var(--muted);font-size:.88rem}
+.search-history[hidden]{display:none}
+.search-history summary{width:fit-content;max-width:100%;cursor:pointer;color:var(--accent);padding:.2rem .15rem}
+.search-history-terms{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}
+.search-history-term,.search-history-erase{font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.search-history-term{max-width:100%;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:.3rem .7rem;min-height:36px}
+.search-history-erase{border:0;padding:.12rem 0;background:none;color:var(--muted);text-decoration:underline}
+
+
+.details details > summary{cursor:pointer}
+
+
+/* Floating glass pill, with space above the iPhone home indicator. */
+:root{--nav-height:3.25rem;--nav-edge:.75rem;--nav-bottom:calc(var(--nav-edge) + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:calc(var(--nav-height) + var(--nav-bottom) + var(--nav-edge))}
+.bottom-nav{position:fixed;z-index:5;inset:auto 0 var(--nav-bottom);pointer-events:none}
+.bottom-nav-items{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;width:min(14rem,calc(100% - 1.5rem));height:var(--nav-height);padding-inline:.3rem;border:1px solid #b99c8380;border-radius:999px;background:rgba(250,246,238,.91);box-shadow:0 4px 16px #45301d24,inset 0 1px 0 #fffaf2d9}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ .bottom-nav-items{background:rgba(250,246,238,.77);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+}
+.nav-action{height:44px;width:min(100%,44px);padding:0;display:grid;place-items:center;color:#795b4b;background:none;border:0;border-radius:999px;cursor:pointer;text-decoration:none}
+.nav-action svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-action[aria-current]{color:#843b27}
+.nav-action[aria-current] svg{stroke-width:2.35}
+@media(hover:hover){.nav-action:hover{color:#843b27}}
+.nav-action:focus-visible{outline-offset:-2px}
+.nav-action:disabled{opacity:.52;cursor:wait}
+#nav-sync[aria-busy="true"] svg{transform-origin:center;animation:kitchen-sync-spin 1.2s linear infinite}
+@keyframes kitchen-sync-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#nav-sync[aria-busy="true"] svg{animation:none}}
+.sync-status:empty{display:none}
+.sync-status{position:fixed;z-index:6;bottom:calc(var(--nav-height) + var(--nav-bottom) + .5rem);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);padding:.55rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:.85rem;box-shadow:0 2px 10px #30282020}
+.recent-recipe-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.recent-recipe-link{display:flex;align-items:center;min-height:64px;gap:clamp(.7rem,3vw,1.2rem);padding:.4rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.recent-recipe-link:hover{border-color:var(--accent);color:var(--accent)}
+.recent-recipe-thumb{flex:0 0 clamp(4.5rem,19vw,7rem);border-radius:9px;font-size:.7rem}
+.recent-recipe-title{min-width:0;font-weight:700;overflow-wrap:anywhere}
+.recent-erase{display:block;margin:1rem 0 0 auto;min-height:44px}
+
+/* Keep the recipe and floating controls away from iPhone screen cutouts. */
+body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.bottom-nav{left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
+
+.offline-tools{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:var(--muted)}
+.offline-tools[hidden],.offline-tools [hidden]{display:none}
+.offline-meta{display:flex;flex-direction:column;gap:.1rem;min-inline-size:0;line-height:1.35;text-align:end;overflow-wrap:anywhere}
+.offline-meta #stamp,.offline-meta #offline-saved{font-variant-numeric:tabular-nums}
+.offline-meta #offline-status:empty{display:none}
+#offline-save[hidden]+.offline-meta{margin-inline-start:auto;text-align:end}
+.offline-tools button{flex:none;white-space:nowrap;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);padding:.45rem .9rem;font:inherit;cursor:pointer}
+.offline-tools button:disabled{opacity:.6;cursor:wait}
+.intro .offline-tools{width:auto;margin:.8rem 0 0}
+
+/* Recipe ingredients: scan names on the left, quantities along the right. */
+.ingredient-list{list-style:none;margin:0;padding:0}
+.ingredient-row{display:flex;justify-content:space-between;align-items:baseline;gap:.55rem;padding:.52rem 0}
+.ingredient-row:has(>.ingredient-amount)::after{content:"";order:1;flex:1 1 1.3rem;min-inline-size:.4rem;block-size:.66em;background:radial-gradient(circle at center,#bca994 .8px,transparent 1.1px) left center/.4rem .66em repeat-x}
+.ingredient-name,.ingredient-amount{min-inline-size:0;overflow-wrap:anywhere}
+.ingredient-amount{order:2;max-inline-size:58%;flex:0 0 auto;text-align:end;font-variant-numeric:tabular-nums}
+.ingredient-heading{font-weight:700;padding:.85rem 0 .22rem;color:var(--accent)}
+.ingredient-heading:first-child{padding-top:.15rem}
+.ingredient-note{padding:.55rem 0 .15rem;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+/* Balance long Japanese titles at the narrow mobile breakpoint. */
+.lead h1{text-wrap:balance;overflow-wrap:anywhere}
+
+/* SQLite-only management navigation, not used by the public demo. */
+.bottom-nav-items.local-nav{grid-template-columns:repeat(5,minmax(0,1fr));width:min(17rem,calc(100% - 1.5rem))}
